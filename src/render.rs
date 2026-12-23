@@ -425,7 +425,7 @@ fn layout(cx: &Ctx, head: Head, body: Markup) -> String {
                         a href="/sitemap.xml" { (w.get("sitemap")) }
                         a href=(format!("{}/llms.txt", cx.prefix)) { "llms.txt" }
                     }
-                    @if !s.footer.is_empty() { p { (s.footer) } }
+                    @if !s.footer.is_empty() { (PreEscaped(markdown(&s.footer).html)) }
                     @if s.credit { p { (w.get("published_with")) " " a href=(LANTERNLOG_URL) { "Lanternlog" } } }
                 } }
                 script { (PreEscaped(style::TOGGLE_JS)) }

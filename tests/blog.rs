@@ -182,14 +182,14 @@ async fn a_blog_from_creation_to_every_file_it_serves() {
     brand["og_image"] = json!("https://cdn.example.com/share.png");
     brand["links"] = json!([{"label": "Pricing", "url": "https://example.com/pricing"}]);
     brand["head"] = json!(r#"<meta name="google-site-verification" content="abc123">"#);
-    brand["footer"] = json!("© 2026 Example Inc.");
+    brand["footer"] = json!("© 2026 Example Inc., makers of [Example](https://example.com/)");
     brand["credit"] = json!(false);
     brand["font"] = json!("sans");
     let r = send(&app, "PUT", "admin", "/api/sites/blog.example.com", true, Some(brand.clone()), &[]).await;
     assert_eq!(r.status, StatusCode::OK, "{}", r.text());
     let home = get(&app, "/").await.text();
     for needle in [r#"class="logo""#, r#"property="og:image" content="https://cdn.example.com/share.png""#, ">Pricing</a>",
-        "google-site-verification", "© 2026 Example Inc.", "--serif:var(--sans)", &format!(r#"rel="icon" href="{path}""#)] {
+        "google-site-verification", r#"<p>© 2026 Example Inc., makers of <a href="https://example.com/">Example</a></p>"#, "--serif:var(--sans)", &format!(r#"rel="icon" href="{path}""#)] {
         assert!(home.contains(needle), "branded home lacks {needle}");
     }
     assert!(!home.contains("Published with") && !home.contains("og:image:width"));

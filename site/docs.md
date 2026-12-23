@@ -71,7 +71,7 @@ A blog can look like your product rather than like Lanternlog. All of these are 
 | `og_image` | The share image for the home page and other pages without their own; without one, Lanternlog draws a card |
 | `links` | Up to 8 header links, such as `[{"label": "Pricing", "url": "https://example.com/pricing"}]` |
 | `head` | HTML added to every page's head, such as a search console verification tag or an analytics snippet |
-| `footer` | A line of text for the footer, such as a copyright notice |
+| `footer` | A line of Markdown for the footer, such as a copyright notice or a link |
 | `font` | `serif` (the default) or `sans` for the text of posts |
 | `credit` | `false` removes "Published with Lanternlog" from the footer |
 

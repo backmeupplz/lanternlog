@@ -61,8 +61,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--sans)
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:.6rem;z-index:20;background:var(--card);color:var(--fg);padding:.5rem .8rem;border-radius:8px}
-.skip:focus{left:.75rem}
+.skip{position:absolute;inset-inline-start:-999px;top:.6rem;z-index:20;background:var(--card);color:var(--fg);padding:.5rem .8rem;border-radius:8px}
+.skip:focus{inset-inline-start:.75rem}
 .wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem}
 .top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem;min-height:4rem;padding-top:.6rem;padding-bottom:.6rem}
